@@ -82,10 +82,10 @@ class GnuPG
      */
     public function __construct($settings = [])
     {
-        $gpgExecutable = isset($settings['gpgExecutable']) ? $settings['gpgExecutable'] : null;
-        $ringPath = isset($settings['ringPath']) ? $settings['ringPath'] : null;
+        $gpgExecutable = $settings['gpgExecutable'] ?? null;
+        $ringPath = $settings['ringPath'] ?? null;
 
-        $ignoreTimeConflict = isset($settings['ignoreTimeConflict']) ? $settings['ignoreTimeConflict'] : null;
+        $ignoreTimeConflict = $settings['ignoreTimeConflict'] ?? null;
         if ($ignoreTimeConflict) {
             $this->additional[] = '--ignore-time-conflict';
         }
