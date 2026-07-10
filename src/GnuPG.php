@@ -13,42 +13,42 @@ class GnuPG
     /**
      * Means you make no particular claim as to how carefully you verified the key.
      */
-    const CERT_LEVEL_NONE = 0;
+    public const CERT_LEVEL_NONE = 0;
 
     /**
      * Means you believe the key is owned by the person who claims to own it but you could not, or did not verify the key at all.
      */
-    const CERT_LEVEL_PRESUMPTION = 1;
+    public const CERT_LEVEL_PRESUMPTION = 1;
 
     /**
      * Means you did casual verification of the key.
      */
-    const CERT_LEVEL_CASUAL = 2;
+    public const CERT_LEVEL_CASUAL = 2;
 
     /**
      * Means you did extensive verification of the key.
      */
-    const CERT_LEVEL_FULL = 3;
+    public const CERT_LEVEL_FULL = 3;
 
     /**
      * Public key.
      */
-    const KEY_KIND_PUBLIC = 'public';
+    public const KEY_KIND_PUBLIC = 'public';
 
     /**
      * Secret key.
      */
-    const KEY_KIND_SECRET = 'secret';
+    public const KEY_KIND_SECRET = 'secret';
 
     /**
      * Key type RSA.
      */
-    const KEY_TYPE_RSA = 'RSA';
+    public const KEY_TYPE_RSA = 'RSA';
 
     /**
      * Key type DSA.
      */
-    const KEY_TYPE_DSA = 'DSA';
+    public const KEY_TYPE_DSA = 'DSA';
 
     /**
      * the path to gpg executable (default: /usr/local/bin/gpg).
@@ -109,10 +109,10 @@ class GnuPG
             }
         }
 
-        if (! is_executable($gpgExecutable)) {
+        if (!is_executable($gpgExecutable)) {
             throw new InvalidArgumentException('The GnuPG executable file does not exist or can not be executed.', 1010);
         }
-        if (! is_dir($ringPath)) {
+        if (!is_dir($ringPath)) {
             throw new InvalidArgumentException('The ring path is not a directory or does not exists.', 1020);
         }
 
@@ -151,18 +151,18 @@ class GnuPG
      */
     protected function buildGnuPGCommand($arguments = [])
     {
-        $command = escapeshellcmd($this->gpgExecutable).
-            ' --homedir '.escapeshellarg($this->ringPath);
+        $command = escapeshellcmd($this->gpgExecutable) .
+            ' --homedir ' . escapeshellarg($this->ringPath);
 
-        if (! empty($this->additional)) {
-            $command .= ' '.implode(' ', $this->additional);
+        if (!empty($this->additional)) {
+            $command .= ' ' . implode(' ', $this->additional);
         }
 
         foreach ($arguments as $key => $value) {
-            if (! isset($value)) {
-                $command .= ' '.$key;
+            if (!isset($value)) {
+                $command .= ' ' . $key;
             } else {
-                $command .= ' '.$key.' '.escapeshellarg($value);
+                $command .= ' ' . $key . ' ' . escapeshellarg($value);
             }
         }
 
@@ -190,13 +190,13 @@ class GnuPG
         $process = proc_open($command, $descriptorSpec, $pipes);
         if (is_resource($process)) {
             // writes the input
-            if (! empty($input)) {
+            if (!empty($input)) {
                 fwrite($pipes[0], $input);
             }
             fclose($pipes[0]);
 
             // reads the output
-            while (! feof($pipes[1])) {
+            while (!feof($pipes[1])) {
                 $data = fread($pipes[1], 1024);
                 if (strlen($data) == 0) {
                     break;
@@ -207,7 +207,7 @@ class GnuPG
 
             // reads the error message
             $result = '';
-            while (! feof($pipes[2])) {
+            while (!feof($pipes[2])) {
                 $data = fread($pipes[2], 1024);
                 if (strlen($data) == 0) {
                     break;
@@ -306,7 +306,7 @@ class GnuPG
                             }
                             break;
                         case 'fpr':
-                            if (! empty($returned_keys[$keyPos]['UserID'])) {
+                            if (!empty($returned_keys[$keyPos]['UserID'])) {
                                 $returned_keys[$keyPos]['Fingerprint'] = $fields[9];
                             }
                             break;
@@ -421,28 +421,28 @@ class GnuPG
         }
 
         // validates the subkey
-        if ((! empty($subKeyType)) && ($subKeyType != 'ELG-E')) {
+        if ((!empty($subKeyType)) && ($subKeyType != 'ELG-E')) {
             throw new InvalidArgumentException('Invalid Subkey-Type, the allowed is ELG-E.', 1071);
         }
 
         // validate the expiration date
-        if (! preg_match('/^(([0-9]+[dwmy]?)|([0-9]{4}-[0-9]{2}-[0-9]{2}))$/', $expireDate)) {
+        if (!preg_match('/^(([0-9]+[dwmy]?)|([0-9]{4}-[0-9]{2}-[0-9]{2}))$/', $expireDate)) {
             throw new InvalidArgumentException('Invalid Expire Date, the allowed values are <iso-date>|(<number>[d|w|m|y]).', 1072);
         }
 
         // generates the batch configuration script
-        $batch_script = "Key-Type: $keyType\n".
+        $batch_script = "Key-Type: $keyType\n" .
             "Key-Length: $keyLength\n";
         if (($keyType == 'DSA') && ($subKeyType == 'ELG-E')) {
-            $batch_script .= "Subkey-Type: $subKeyType\n".
+            $batch_script .= "Subkey-Type: $subKeyType\n" .
                 "Subkey-Length: $subKeyLength\n";
         }
-        $batch_script .= "Name-Real: $realName\n".
-            "Name-Comment: $comment\n".
-            "Name-Email: $email\n".
-            "Expire-Date: $expireDate\n".
-            "Passphrase: $passPhrase\n".
-            "%commit\n".
+        $batch_script .= "Name-Real: $realName\n" .
+            "Name-Comment: $comment\n" .
+            "Name-Email: $email\n" .
+            "Expire-Date: $expireDate\n" .
+            "Passphrase: $passPhrase\n" .
+            "%commit\n" .
             "%echo done with success\n";
 
         // initialize the output
@@ -510,7 +510,7 @@ class GnuPG
         }
         $result = $this->forkProcess(
             $this->buildGnuPGCommand($options),
-            $passPhrase."\n".$text,
+            $passPhrase . "\n" . $text,
             $contents
         );
 
@@ -541,7 +541,7 @@ class GnuPG
         if (empty($recipientKeyId)) {
             throw new InvalidArgumentException('You must specify the RecipientKeyID who will receive the message.', 1091);
         }
-        if (! is_readable($inputFile)) {
+        if (!is_readable($inputFile)) {
             throw new InvalidArgumentException('The file to be encrypted must exist.', 1092);
         }
 
@@ -568,7 +568,7 @@ class GnuPG
         }
         if ($this->forkProcess(
             $this->buildGnuPGCommand($options),
-            $passPhrase."\n",
+            $passPhrase . "\n",
             $contents
         )) {
             return $contents;
@@ -617,7 +617,7 @@ class GnuPG
             '--default-key' => $keyId,
             '--decrypt' => null,
         ]),
-            $passPhrase."\n".$text,
+            $passPhrase . "\n" . $text,
             $contents
         )) {
             return $contents;
@@ -642,7 +642,7 @@ class GnuPG
         if (empty($keyId)) {
             throw new InvalidArgumentException('You must specify the KeyID used to decrypt.', 1110);
         }
-        if (! is_readable($inputFile)) {
+        if (!is_readable($inputFile)) {
             throw new InvalidArgumentException('The file to be decrypted must exist.', 1111);
         }
 
@@ -660,7 +660,7 @@ class GnuPG
             '--output' => $outputFile,
             '--decrypt' => $inputFile,
         ]),
-            $passPhrase."\n",
+            $passPhrase . "\n",
             $contents
         )) {
             return $contents;
@@ -759,7 +759,7 @@ class GnuPG
             '--default-cert-level' => strval($certificationLevel),
             '--sign-key' => $recipientKeyId,
         ]),
-            $passPhrase."\n",
+            $passPhrase . "\n",
             $contents
         )) {
             return $contents;
