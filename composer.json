@@ -19,7 +19,7 @@
   "repositories": [
     {
       "type": "composer",
-      "url": "https://dev.placetopay.com/repository"
+      "url": "https://repository.placetopay.com"
     }
   ],
   "autoload": {
