@@ -42,7 +42,7 @@
   },
   "scripts": {
     "test": "vendor/bin/phpunit tests/",
-    "test-ci" : "vendor/bin/phpunit --verbose --testdox --log-junit ./test-reports/junit.xml",
+    "test-ci" : "vendor/bin/phpunit --testdox --log-junit ./test-reports/junit.xml",
     "phpcs": "vendor/bin/php-cs-fixer fix",
     "phpcs-validate" : "vendor/bin/php-cs-fixer fix --dry-run --diff"
   }
