@@ -91,7 +91,7 @@ class GnuPG
         }
 
         if (empty($gpgExecutable)) {
-            if (strstr(PHP_OS, 'WIN')) {
+            if (str_contains(PHP_OS, 'WIN')) {
                 $gpgExecutable = 'C:\gnupg\gpg';
             } elseif (@file_exists('/usr/local/bin/gpg')) {
                 $gpgExecutable = '/usr/local/bin/gpg';
@@ -102,7 +102,7 @@ class GnuPG
 
         // if is empty the home directory then assume based in the OS
         if (empty($ringPath)) {
-            if (strstr(PHP_OS, 'WIN')) {
+            if (str_contains(PHP_OS, 'WIN')) {
                 $ringPath = 'C:\gnupg';
             } else {
                 $ringPath = '~/.gnupg';
