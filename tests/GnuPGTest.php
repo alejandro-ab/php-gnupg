@@ -35,7 +35,7 @@ class GnuPGTest extends TestCase
         rmdir($dir);
     }
 
-    public function testCreateKey(): void
+    public function testCreateKey()
     {
         $fingerprint = $this->gpg->genKey('TestCase', 'Used for unit test', 'testing@testing.com', self::$generatedPassPhrase, '5y');
 
@@ -49,7 +49,7 @@ class GnuPGTest extends TestCase
         $this->assertStringContainsString('testing@testing.com', $keyData[0]['UserID'], 'Can not be recovered the created key');
     }
 
-    public function testImportKey(): void
+    public function testImportKey()
     {
         $imported = $this->gpg->import(file_get_contents(__DIR__ . '/resources/keys/pgp.mit.edu.key'));
 
@@ -57,7 +57,7 @@ class GnuPGTest extends TestCase
         $this->assertEquals('9D8F42CA4D5B925A90E7E909464B9930963B3E57', $imported[0]['UserID'], 'Expecting that the imported key');
     }
 
-    public function testSignKey(): void
+    public function testSignKey()
     {
         $this->markTestSkipped('Pending to finish');
         $this->gpg->import(file_get_contents(__DIR__ . '/resources/keys/pgp.mit.edu.key'));
@@ -67,7 +67,7 @@ class GnuPGTest extends TestCase
         $this->assertNotFalse($signed, $this->gpg->error());
     }
 
-    public function testEncryptDecrypt(): void
+    public function testEncryptDecrypt()
     {
         $receiverPassPhrase = 'ReceiverPass';
         $message = 'This is a testing message';
@@ -109,7 +109,7 @@ class GnuPGTest extends TestCase
         $this->gpg->deleteKey($receiverKey, GnuPG::KEY_KIND_PUBLIC);
     }
 
-    public function testListKeys(): void
+    public function testListKeys()
     {
         $this->gpg->genKey('TestCase', 'Used for unit test', 'testing@testing.com', self::$generatedPassPhrase, '5y');
         $keys = $this->gpg->listKeys(GnuPG::KEY_KIND_SECRET);
@@ -120,7 +120,7 @@ class GnuPGTest extends TestCase
         $this->assertEquals(2, count($keys), 'Invalid the list of public keys');
     }
 
-    public function testDeleteKeys(): void
+    public function testDeleteKeys()
     {
         $fingerprint = $this->gpg->genKey('TestCase', 'Used for unit test', 'testing@testing.com', self::$generatedPassPhrase, '5y');
         $deleted = $this->gpg->deleteKey($fingerprint, GnuPG::KEY_KIND_SECRET);
