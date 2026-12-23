@@ -8,7 +8,7 @@ $rules = [
     '@PSR12' => true,
     'phpdoc_indent' => true,
     'binary_operator_spaces' => [
-        'operators' => ['=>' => null],
+        'operators' => ['=>' => 'single_space'],
     ],
     'blank_line_after_namespace' => true,
     'blank_line_after_opening_tag' => true,
@@ -122,13 +122,15 @@ $rules = [
 ];
 
 $finder = Finder::create()
-    ->notPath('bootstrap')
-    ->notPath('storage')
-    ->notPath('vendor')
+    ->exclude('bootstrap')
+    ->exclude('storage')
+    ->exclude('packages')
+    ->exclude('vendor')
     ->in(getcwd())
     ->name('*.php')
     ->notName('*.blade.php')
     ->notName('index.php')
+    ->notName('_ide_helper.php')
     ->notName('server.php')
     ->ignoreDotFiles(true)
     ->ignoreVCS(true);
